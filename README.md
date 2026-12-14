@@ -5,7 +5,7 @@ Wholesale-tier customers get a larger address book (default 100 entries) while r
 - **Version:** v1.0.0
 - **Requires:** Zen Cart 2.2.0–2.2.2
 - **Author:** zenX
-- **Repository:** `JimmyJNS/zenx-wholesale-address-book` (to be created — see the setup checklist in the main zenx repo)
+- **Repository:** `jimmieJNS/zenx-wholesale-address-book` (to be created — see the setup checklist in the main zenx repo)
 
 ## Install
 
