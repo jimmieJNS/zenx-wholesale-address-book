@@ -86,6 +86,10 @@ try {
     if ($jnsWabCustomerId <= 0) {
         return;
     }
+    $jnsWabCol = $db->Execute("SHOW COLUMNS FROM " . TABLE_CUSTOMERS . " LIKE 'customers_whole'");
+    if ($jnsWabCol->EOF) {
+        return; // Wholesale pricing add-on (customers_whole) not installed.
+    }
     $jnsWabCustomer = $db->Execute(
         "SELECT customers_whole FROM " . TABLE_CUSTOMERS
         . " WHERE customers_id = " . $jnsWabCustomerId . " LIMIT 1"
