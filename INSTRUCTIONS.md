@@ -1,54 +1,43 @@
-# zenX Wholesale Address Book — Instructions (v1.0.0)
+# zenX Wholesale Address Book — Instructions
 
 ## What it does
 
-Wholesale customers get a larger address book (default 100 entries) while retail customers keep Configuration > Maximum Values > Address Book Entries. Requires a wholesale-pricing add-on that provides the `customers.customers_whole` tier column and the `WHOLESALE_PRICING_CONFIG` setting; without it the plugin is inert (guarded, no errors) and everyone keeps the store-wide limit.
+Wholesale customers (a `customers_whole` tier set on the customer)
+get a larger address book — default **100 entries** — while retail
+customers keep the store-wide limit in
+Configuration > Maximum Values > Address Book Entries (default 5).
+Built for contractors who need a saved ship-to address per job site.
+
+## Requirements
+
+- Zen Cart 2.2.0, 2.2.1 or 2.2.2.
+- Wholesale pricing enabled (Configuration > Wholesale Pricing) and
+  wholesale tiers assigned to the customers who should get the
+  larger limit. With wholesale pricing off, nobody gets the raised
+  limit.
 
 ## Install
 
-1. Back up your store files and database.
-2. Unzip the package and copy the `JnsWholesaleAddressBook` folder into your store so the plugin files sit at exactly `zc_plugins/JnsWholesaleAddressBook/v1.0.0/` (i.e. `zc_plugins/JnsWholesaleAddressBook/v1.0.0/manifest.php` must exist). Do not copy the `admin/` or `catalog/` folders into your store root — encapsulated plugins load from `zc_plugins/` only.
-3. In Zen Cart admin go to **Modules > Plugin Manager**, find **zenX Wholesale Address Book** (v1.0.0), and click **Install**, then make sure it shows as enabled/installed.
-4. Grant the plugin's admin page (if any) to other admin profiles under Admin Access if needed; the superuser profile is granted automatically.
+1. Tools > Plugin Manager, find "zenX Wholesale Address Book",
+   click Install.
+2. Configuration > zenX Wholesale Address Book: check
+   **Wholesale Address Book Limit Enabled** (default on) and
+   **Wholesale Maximum Address Book Entries** (default 100,
+   includes the primary address).
+3. No core or template edits. An encapsulated `extra_configures`
+   file pre-defines the address-book limit for logged-in wholesale
+   customers on address/checkout pages, and an observer rejects
+   new entries at the effective limit (closing the direct-POST
+   bypass).
 
-## Configure / use
+## Disable / uninstall
 
-Configuration > zenX Wholesale Address Book: `JNS_WHOLESALE_ADDRESS_BOOK_ENABLED` (default 1) and `JNS_WHOLESALE_ADDRESS_BOOK_MAX` (default 100, total entries including the primary address).
-
-## Upgrade
-
-1. Back up files and database.
-2. Copy the new version folder alongside the old one (`zc_plugins/JnsWholesaleAddressBook/<new-version>/`), then in **Modules > Plugin Manager** install/upgrade to the new version. Do not uninstall first — uninstalling removes settings (see below).
-3. After Plugin Manager shows the new version installed, the old version folder may be deleted.
-4. Reinstalling this same version (v1.0.0): replace the files in `zc_plugins/JnsWholesaleAddressBook/v1.0.0/` and re-run Install in Plugin Manager if prompted; existing data and settings are preserved (installers are idempotent and never overwrite existing configuration values).
-
-## Uninstall
-
-In **Modules > Plugin Manager**, click **Uninstall** for zenX Wholesale Address Book, then optionally delete the `zc_plugins/JnsWholesaleAddressBook/v1.0.0/` folder. No core files were edited, so nothing else needs reverting.
-
-### Data retained on uninstall
-
-No plugin tables; customer address book entries are core data and are kept. Both `JNS_WHOLESALE_ADDRESS_BOOK_*` keys are removed; the `zenX Wholesale Address Book` configuration group remains.
-
-## Purge (delete retained data permanently)
-
-Only do this after uninstalling, with a fresh database backup. In the SQL below replace `<DB_PREFIX>` with your store's table prefix from `includes/configure.php` (`DB_PREFIX`, often empty — then just remove the placeholder).
-
-```sql
-DELETE FROM `<DB_PREFIX>configuration` WHERE configuration_key LIKE 'JNS_WHOLESALE_ADDRESS_BOOK_%';
-DELETE FROM `<DB_PREFIX>configuration_group` WHERE configuration_group_title = 'zenX Wholesale Address Book';
-```
-
-Also remove any leftover admin-page rows if present: `DELETE FROM `<DB_PREFIX>admin_pages` WHERE page_key LIKE 'toolsJns%';` — only for this plugin's page key, and only if you are sure no other zenX plugin uses it.
-
-## External services
-
-None. No external service, API, or network call.
-
-## Notes and conflicts
-
-No core files are edited; the limit is pre-defined for wholesale sessions on address/checkout pages and enforced server-side via notifiers.
+- Disabling the plugin in Plugin Manager turns the raised limit
+  off; everyone falls back to the store-wide limit. Saved
+  addresses are not deleted.
+- Uninstalling removes the admin page and the
+  `ZENX_WHOLESALE_ADDRESS_BOOK_*` settings. Saved addresses stay.
 
 ## License
 
-GPL-2.0 — see LICENSE.
+GNU General Public License v2.0. See LICENSE.

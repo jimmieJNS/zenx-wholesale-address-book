@@ -10,7 +10,7 @@
  * MAX_ADDRESS_BOOK_ENTRIES already holds the effective limit for the
  * current customer by the time observers run.
  */
-class zcObserverJnsWholesaleAddressBook extends base
+class zcObserverZenxWholesaleAddressBook extends base
 {
     public function __construct()
     {
