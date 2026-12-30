@@ -10,7 +10,7 @@ Built for contractors who need a saved ship-to address per job site.
 
 ## Requirements
 
-- Zen Cart 2.2.0, 2.2.1 or 2.2.2.
+- Zen Cart 2.0.0, 2.0.1, 2.1.0, 2.2.1, 2.2.2 or 2.2.3.
 - Wholesale pricing enabled (Configuration > Wholesale Pricing) and
   wholesale tiers assigned to the customers who should get the
   larger limit. With wholesale pricing off, nobody gets the raised
@@ -41,3 +41,7 @@ Built for contractors who need a saved ship-to address per job site.
 ## License
 
 GNU General Public License v2.0. See LICENSE.
+
+## v1.0.3 (2026-12-23)
+
+Zen Cart 2.0.0-2.2.3 compatibility: installer configuration key writes/deletes wrapped for 2.0.0 (no ScriptedInstallHelpers); wholesale pricing columns/constants already exist in 2.0.0 core.

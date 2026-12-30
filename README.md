@@ -28,7 +28,7 @@ Configuration > zenX Wholesale Address Book:
   limit, closing the direct-POST bypass core leaves open.
 
 Requires wholesale pricing to be enabled
-(Configuration > Wholesale Pricing) and Zen Cart 2.2.x.
+(Configuration > Wholesale Pricing) and Zen Cart 2.0.0 through 2.2.3.
 
 Settings are `ZENX_WHOLESALE_ADDRESS_BOOK_*` on fresh installs;
 pre-rename `JNS_WHOLESALE_ADDRESS_BOOK_*` rows are dual-read and preserved.
@@ -36,3 +36,7 @@ pre-rename `JNS_WHOLESALE_ADDRESS_BOOK_*` rows are dual-read and preserved.
 ## License
 
 GNU General Public License v2.0. See LICENSE.
+
+## v1.0.3 (2026-12-23)
+
+Zen Cart 2.0.0-2.2.3 compatibility: installer configuration key writes/deletes wrapped for 2.0.0 (no ScriptedInstallHelpers); wholesale pricing columns/constants already exist in 2.0.0 core.
